@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- SBK Hub v11 : เพิ่มแอป HeadCount Online (หมวดแบบฟอร์ม) | v10 : ออกแบบหน้าแดชบอร์ดใหม่ (แถบค้นหาติดจอ/เมนูหมวดด้านข้าง/การ์ดแถว/พับหมวด/ค้นหาไฮไลต์) | v9 : เปลี่ยน Daily/Monthly Personality Report เป็น Security Personality Report | v8 : เพิ่มแอป 'ระบบค่าปรับ รปภ. A-B-C' (v6), 'SBK Daily Log' (v7) | v8: Splash/พักหน้าจอ พื้นทึบไม่เห็นแอปด้านหลัง + อนิเมชันใหม่ -->
+<!-- SBK Hub v12 : เพิ่มแอป LPR Repeat Analytics (หมวดลานจอด & Traffic) | v11 : เพิ่มแอป HeadCount Online (หมวดแบบฟอร์ม) | v10 : ออกแบบหน้าแดชบอร์ดใหม่ (แถบค้นหาติดจอ/เมนูหมวดด้านข้าง/การ์ดแถว/พับหมวด/ค้นหาไฮไลต์) | v9 : เปลี่ยน Daily/Monthly Personality Report เป็น Security Personality Report | v8 : เพิ่มแอป 'ระบบค่าปรับ รปภ. A-B-C' (v6), 'SBK Daily Log' (v7) | v8: Splash/พักหน้าจอ พื้นทึบไม่เห็นแอปด้านหลัง + อนิเมชันใหม่ -->
 <html lang="th">
 <head>
 <meta charset="utf-8">
@@ -351,6 +351,7 @@ const DEF=[
  {id:'traffic',n:'ลานจอด & Traffic Analytics',c:['#f59e0b','#ef4444'],a:[
   ['Total Customer Vehicle Service','Total-Customer-Vehicle-Service-Summary/','🅿️','สรุปบริการรถลูกค้า'],
   ['Customer Car Compare','Customer-Car-Compare-Analytics/','🔀','เปรียบเทียบรถลูกค้า'],
+  ['LPR Repeat Analytics','LPR_Repeat_Analytics/','🔁','วิเคราะห์รถเข้าซ้ำ (LPR)'],
   ['Comparing Density','Dashboard-Comparing-Density_2/','🌡️','เปรียบเทียบความหนาแน่น'],
   ['SBK Gate Analytics','SBK_Gate_Analytics/','🚧','วิเคราะห์ประตูทางเข้า-ออก'],
   ['SBK Analytics Suite','SBK-Analytics-Suite/#overview','🧠','ชุดวิเคราะห์รวม'],
@@ -370,7 +371,8 @@ if(!CFG||!Array.isArray(CFG.cats)||!Array.isArray(CFG.apps))CFG=defaultCfg();
  {flag:'sbkMigFines',after:'Security-Working-Schedule/',cat:'ops',name:'ระบบค่าปรับ รปภ. A-B-C',path:'Security_Fines_A-B-C/',ic:'🧾',ds:'บันทึก/สรุปยอดปรับ หมวด A-B-C'},
  {flag:'sbkMigDailyLog',after:'SBK-Break-Form/',cat:'form',name:'SBK Daily Log',path:'SBK-Daily-Log/',ic:'📒',ds:'บันทึกประจำวัน'},
  {flag:'sbkMigSecPersonality',drop:['Daily-Personality-Report/','Monthly-Personality-Report/'],cat:'dash',name:'Security Personality Report',path:'Security-Personality-Report/',ic:'👮',ds:'รายงานบุคลิกภาพ รปภ.'},
- {flag:'sbkMigHeadCount',after:'SBK-Daily-Log/',cat:'form',name:'HeadCount Online',path:'HeadCount-Online/',ic:'🔢',ds:'Headcount ออนไลน์'}
+ {flag:'sbkMigHeadCount',after:'SBK-Daily-Log/',cat:'form',name:'HeadCount Online',path:'HeadCount-Online/',ic:'🔢',ds:'Headcount ออนไลน์'},
+ {flag:'sbkMigLprRepeat',after:'Customer-Car-Compare-Analytics/',cat:'traffic',name:'LPR Repeat Analytics',path:'LPR_Repeat_Analytics/',ic:'🔁',ds:'วิเคราะห์รถเข้าซ้ำ (LPR)'}
 ].forEach(m=>{try{if(!localStorage.getItem(m.flag)){
   const u=B+m.path,dr=(m.drop||[]).map(p=>B+p);let ch=false,pos=-1;
   if(dr.length){
