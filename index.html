@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- SBK Hub v12 : เพิ่มแอป LPR Repeat Analytics (หมวดลานจอด & Traffic) | v11 : เพิ่มแอป HeadCount Online (หมวดแบบฟอร์ม) | v10 : ออกแบบหน้าแดชบอร์ดใหม่ (แถบค้นหาติดจอ/เมนูหมวดด้านข้าง/การ์ดแถว/พับหมวด/ค้นหาไฮไลต์) | v9 : เปลี่ยน Daily/Monthly Personality Report เป็น Security Personality Report | v8 : เพิ่มแอป 'ระบบค่าปรับ รปภ. A-B-C' (v6), 'SBK Daily Log' (v7) | v8: Splash/พักหน้าจอ พื้นทึบไม่เห็นแอปด้านหลัง + อนิเมชันใหม่ -->
+<!-- SBK Hub v14 : จัดวาง/ออกแบบปุ่มหน้าแดชบอร์ดใหม่ (แคปซูลเครื่องมือ ไอคอน SVG ดาวปักหมุด พับ/ขยายทั้งหมด ปุ่มกลับขึ้นบน) | v13 : เพิ่มแอป SBK CCTV Map (หมวดระบบหลัก) | v12 : เพิ่มแอป LPR Repeat Analytics (หมวดลานจอด & Traffic) | v11 : เพิ่มแอป HeadCount Online (หมวดแบบฟอร์ม) | v10 : ออกแบบหน้าแดชบอร์ดใหม่ (แถบค้นหาติดจอ/เมนูหมวดด้านข้าง/การ์ดแถว/พับหมวด/ค้นหาไฮไลต์) | v9 : เปลี่ยน Daily/Monthly Personality Report เป็น Security Personality Report | v8 : เพิ่มแอป 'ระบบค่าปรับ รปภ. A-B-C' (v6), 'SBK Daily Log' (v7) | v8: Splash/พักหน้าจอ พื้นทึบไม่เห็นแอปด้านหลัง + อนิเมชันใหม่ -->
 <html lang="th">
 <head>
 <meta charset="utf-8">
@@ -102,11 +102,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .aic{width:46px;height:46px;flex:none;filter:drop-shadow(0 6px 14px rgba(93,180,232,.5))}
 .brand h1{margin:0;font-size:21px;font-weight:700;line-height:1.25}
 .brand small{display:block;color:var(--mu);font-size:12.5px;line-height:1.4}
-.hr{display:flex;align-items:center;gap:10px;flex:none}
-.clock{font-variant-numeric:tabular-nums;padding-right:4px}
-.clock b{font-size:20px;font-weight:600;color:var(--amber)}
-.theme{width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:var(--tile);font-size:19px;line-height:1;display:grid;place-items:center;transition:transform .25s,background .2s}
-.theme:hover{transform:translateY(-2px);background:var(--tile-h)}
+.hr{display:flex;align-items:center;flex:none}
+/* แถบเครื่องมือมุมขวา: นาฬิกา + ปุ่มโหมด + ปุ่มตั้งค่า รวมเป็นแคปซูลเดียว */
+.tb{display:flex;align-items:center;gap:2px;padding:4px;border-radius:18px;background:var(--tile);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.clock{font-variant-numeric:tabular-nums;padding:0 12px 0 10px;margin-right:2px;border-right:1px solid var(--line);line-height:36px}
+.clock b{font-size:19px;font-weight:600;color:var(--amber)}
+.tbtn{width:40px;height:40px;border-radius:14px;border:0;background:transparent;color:var(--tx);display:grid;place-items:center;transition:background .2s,transform .15s}
+.tbtn:hover{background:var(--line)}
+.tbtn:active{transform:scale(.92)}
+.tbtn svg,.fab svg,.gbtn svg,.sx svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+#theme svg{animation:icoIn .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes icoIn{from{transform:rotate(-100deg) scale(.4);opacity:0}to{transform:none;opacity:1}}
+#gear:hover svg{transform:rotate(60deg)}
+#gear svg{transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin:0 -16px;padding:8px 16px;transition:background .2s,box-shadow .2s}
 .bar.st{background:var(--bar);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
@@ -117,29 +125,39 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .search input:focus-visible{outline:0}
 .search input::placeholder{color:var(--mu)}
 .search input::-webkit-search-cancel-button{display:none}
-.sx{flex:none;width:36px;height:36px;border:0;border-radius:11px;background:var(--line);font-size:14px;line-height:1;display:grid;place-items:center}
+.sx{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:var(--line);color:var(--mu);display:grid;place-items:center;transition:background .2s,color .2s,transform .15s}
+.sx:hover{background:rgba(255,95,162,.25);color:var(--tx)}
+.sx:active{transform:scale(.9)}
 .sx[hidden]{display:none}
-.search kbd{display:none;font:inherit;font-size:12px;color:var(--mu);border:1px solid var(--line);border-radius:8px;padding:0 9px;margin-right:8px;line-height:22px}
+.search kbd{display:none;font:inherit;font-size:12px;color:var(--mu);border:1px solid var(--line);border-bottom-width:2px;border-radius:8px;padding:0 9px;margin-right:8px;line-height:22px;background:var(--line)}
 .search:focus-within kbd,.search.has kbd{display:none!important}
-.chips{position:relative;display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips{position:relative;display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:10px 16px 4px;scroll-snap-type:x proximity;scroll-padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 28px),transparent 100%)}
 .chips::-webkit-scrollbar{display:none}
-.chip{--c1:#5db4e8;--c2:#ff5fa2;flex:none;display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:99px;border:1px solid var(--line);background:var(--tile);color:var(--tx);font-size:14px;line-height:1.4;transition:background .2s,border-color .2s}
+.chip{--c1:#5db4e8;--c2:#ff5fa2;flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 6px;border-radius:99px;border:1px solid var(--line);background:var(--tile);color:var(--tx);font-size:14px;line-height:1.4;transition:background .2s,border-color .2s,box-shadow .25s,transform .15s}
+.chip:active{transform:scale(.96)}
 .ci{flex:none;width:28px;height:28px;border-radius:10px;display:grid;place-items:center;font-size:15px;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .cn{min-width:0;text-align:left}
 .chip em{font-style:normal;font-size:12px;color:var(--mu);padding:0 8px;border-radius:99px;background:var(--line)}
-.chip.on{background:linear-gradient(90deg,var(--c1),var(--c2));border-color:transparent;color:#fff;font-weight:600}
+.chip.on{background:linear-gradient(90deg,var(--c1),var(--c2));border-color:transparent;color:#fff;font-weight:600;box-shadow:0 8px 20px -10px var(--c2)}
 .chip.on em{background:rgba(255,255,255,.28);color:#fff}
 .chip.on .ci{background:rgba(255,255,255,.26)}
 .side{display:none}
-.hello{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:14px 0 4px;animation:in .5s backwards}
+.hello{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 4px;animation:in .5s backwards}
+.hg{min-width:0}
 .hello h2{margin:0;font-size:clamp(22px,5vw,28px);font-weight:700;line-height:1.35}
-.hello p{margin:0;color:var(--mu);font-size:14px}
+.hello p{margin:2px 0 0;color:var(--mu);font-size:14px}
+.gbtn{flex:none;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 12px;border-radius:14px;border:1px solid var(--line);background:var(--tile);color:var(--tx);font-size:13.5px;font-weight:500;line-height:1;transition:background .2s,border-color .2s,transform .15s}
+.gbtn:hover{background:var(--tile-h);border-color:rgba(93,180,232,.55)}
+.gbtn:active{transform:scale(.96)}
+.gbtn[hidden]{display:none}
 .sum{margin:12px 0 0;color:var(--mu);font-size:14px}
 .sec{display:flex;align-items:center;gap:10px;width:100%;margin:22px 0 10px;padding:4px 0;border:0;background:none;color:var(--tx);font-size:17px;font-weight:600;text-align:left;line-height:1.4}
 .sec .sn{min-width:0}
 .sec em{font-style:normal;font-size:12px;font-weight:400;padding:1px 10px;border-radius:99px;background:var(--tile);color:var(--mu);border:1px solid var(--line)}
-.sec .cv{margin-left:auto;flex:none;opacity:.6;transition:transform .2s}
-.sec[aria-expanded=false] .cv{transform:rotate(-90deg)}
+.sec .cv{margin-left:auto;flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--tile);border:1px solid var(--line);color:var(--mu);transition:background .2s,color .2s}
+.sec .cv svg{transition:transform .25s}
+.sec[aria-expanded=false] .cv svg{transform:rotate(-90deg)}
+button.sec:hover .cv{background:var(--tile-h);color:var(--tx)}
 button.sec{cursor:pointer}
 .quick{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
 .pill{display:flex;align-items:center;gap:10px;min-width:0;padding:7px 12px 7px 7px;border-radius:16px;border:1px solid var(--line);background:var(--tile);color:var(--tx);text-align:left;font-size:14.5px;font-weight:500;line-height:1.3;cursor:pointer;transition:transform .18s,border-color .18s,background .18s;animation:in .5s backwards;animation-delay:min(calc(var(--i)*16ms),400ms)}
@@ -156,9 +174,19 @@ button.sec{cursor:pointer}
 .at{flex:1;min-width:0}
 .nm{display:block;font-weight:600;font-size:15.5px;line-height:1.35;overflow-wrap:anywhere}
 .ds{display:block;margin-top:1px;font-size:12.5px;line-height:1.45;color:var(--mu)}
-.fav{flex:none;align-self:center;width:44px;height:44px;margin-right:2px;border:0;border-radius:14px;background:none;color:var(--mu);font-size:19px;line-height:1;opacity:.6;transition:transform .2s,opacity .2s,background .2s}
-.fav:hover{opacity:1;background:var(--line);transform:scale(1.1)}
-.fav.on{color:var(--amber);opacity:1}
+.fav{flex:none;align-self:center;width:44px;height:44px;margin-right:2px;border:0;border-radius:14px;background:none;color:var(--mu);display:grid;place-items:center;transition:opacity .2s,background .2s,color .2s}
+.fav svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;transition:fill .2s}
+.fav:hover{background:var(--line);color:var(--tx)}
+.fav.on{color:var(--amber)}
+.fav.on svg{fill:currentColor}
+.fav.pop svg{animation:starpop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes starpop{0%{transform:scale(.4) rotate(-30deg)}60%{transform:scale(1.4) rotate(12deg)}100%{transform:none}}
+@media(hover:hover){.fav:not(.on){opacity:0}.tile:hover .fav,.tile:focus-within .fav,.fav:focus-visible{opacity:.85}.tile:hover .fav:hover{opacity:1}}
+@media(hover:none){.fav:not(.on){opacity:.55}}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;width:48px;height:48px;border-radius:16px;border:1px solid var(--line);background:var(--tile-h);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--tx);display:grid;place-items:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.55);opacity:0;transform:translateY(14px) scale(.9);pointer-events:none;transition:opacity .25s,transform .25s,background .2s}
+.fab.show{opacity:1;transform:none;pointer-events:auto}
+.fab:hover{background:var(--tile)}
+.fab:active{transform:scale(.92)}
 mark{background:rgba(255,169,77,.38);color:inherit;border-radius:4px;padding:0 1px}
 #app.pre .tile,#app.pre .pill,#app.pre .hello{animation-play-state:paused}
 .static .tile,.static .pill{animation:none}
@@ -169,7 +197,8 @@ footer{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);display
 footer p{margin:0}
 .lgp{background:#fff;border-radius:12px;padding:5px 12px;box-shadow:0 6px 22px rgba(93,180,232,.3);margin-bottom:8px}
 .lgp img{height:26px;display:block}
-@media(max-width:430px){.brand small{display:none}.clock b{font-size:17px}.top{padding-top:12px}}
+@media(max-width:430px){.brand small{display:none}.clock b{font-size:16px}.clock{padding:0 9px 0 7px}.tbtn{width:38px;height:38px}.top{padding-top:12px}}
+@media(max-width:360px){.aic{width:38px;height:38px}.brand{gap:8px}.brand h1{font-size:18px}.clock b{font-size:15px}.tbtn{width:36px;height:36px}}
 @media(min-width:900px){
  .shell{display:grid;grid-template-columns:232px minmax(0,1fr);gap:28px;align-items:start}
  .side{display:block;position:sticky;top:16px}
@@ -180,6 +209,10 @@ footer p{margin:0}
  .nav .chip.on .ci{background:linear-gradient(135deg,var(--c1),var(--c2))}
  .nav .chip{text-align:left}
  .nav .chip .cn{flex:1}
+ .nav .chip{height:auto;min-height:44px}
+ .nav .chip[data-c=fav]{margin-bottom:9px}
+ .nav .chip[data-c=fav]::after{content:"";position:absolute;left:10px;right:10px;bottom:-6px;height:1px;background:var(--line)}
+ .nav .chip{position:relative}
  .nav .chip em{margin-left:auto;flex:none}
  .nav .chip.on em{background:var(--line);color:var(--mu)}
  .top{padding-bottom:16px}
@@ -279,20 +312,20 @@ textarea.inp{min-height:220px;font-size:12px;font-family:monospace}
   <header class="top">
     <div class="brand"><svg class="aic" width="46" height="46"><use href="#appicon"/></svg>
       <div><h1>SBK Hub</h1><small>ศูนย์รวมแอปปฏิบัติการ</small></div></div>
-    <div class="hr">
+    <div class="hr"><div class="tb" role="toolbar" aria-label="เครื่องมือ">
       <div class="clock"><b id="hTime"></b></div>
-      <button class="theme" id="theme" aria-label="สลับโหมดสว่าง/มืด"></button>
-      <button class="theme" id="gear" aria-label="จัดการแอป">⚙️</button>
-    </div>
+      <button class="tbtn" id="theme" type="button" aria-label="สลับโหมดสว่าง/มืด" title="สลับโหมดสว่าง/มืด"></button>
+      <button class="tbtn" id="gear" type="button" aria-label="จัดการแอป" title="จัดการแอป"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    </div></div>
   </header>
   <div class="shell">
     <aside class="side"><nav class="nav" id="snav" aria-label="หมวดหมู่แอป"></nav></aside>
     <div class="main">
       <div class="bar">
-        <label class="search" id="sbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="ค้นหาแอป เช่น CCTV, แบบฟอร์ม, รถ…" autocomplete="off" enterkeyhint="go" aria-label="ค้นหาแอป"><button class="sx" id="qx" type="button" hidden aria-label="ล้างคำค้นหา">✕</button><kbd>/</kbd></label>
+        <label class="search" id="sbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="ค้นหาแอป เช่น CCTV, แบบฟอร์ม, รถ…" autocomplete="off" enterkeyhint="go" aria-label="ค้นหาแอป"><button class="sx" id="qx" type="button" hidden aria-label="ล้างคำค้นหา"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><kbd>/</kbd></label>
         <div class="chips" id="chips" role="group" aria-label="หมวดหมู่แอป"></div>
       </div>
-      <section class="hello"><h2 id="hHi"></h2><p id="hDate"></p></section>
+      <section class="hello"><div class="hg"><h2 id="hHi"></h2><p id="hDate"></p></div><button class="gbtn" id="colAll" type="button" hidden></button></section>
       <main id="list"></main>
     </div>
   </div>
@@ -301,6 +334,7 @@ textarea.inp{min-height:220px;font-size:12px;font-family:monospace}
     <p>แตะดาวที่แอปเพื่อปักหมุดไว้ด้านบนสุด</p>
     <p>หน้าโลโก้จะกลับมาเมื่อไม่ได้ใช้งาน <span id="fIdle">4</span> นาที</p>
   </footer>
+  <button class="fab" id="up" type="button" aria-label="กลับขึ้นด้านบน" title="กลับขึ้นด้านบน"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
 </div>
 
 <div id="viewer">
@@ -323,7 +357,8 @@ const DEF=[
   ['OPS Shop Directory','OPS_Shop-Directory_v12/','🏬','ทำเนียบร้านค้า'],
   ['CCTV Database','CCTV-Database-V42/','📹','ฐานข้อมูลกล้อง V42'],
   ['Car Database Pro','Car_Dadabase_Pro/','🚗','ฐานข้อมูลรถ'],
-  ['CCTV OPS','-CCTV_OPS/','🎥','ปฏิบัติการ CCTV']]},
+  ['CCTV OPS','-CCTV_OPS/','🎥','ปฏิบัติการ CCTV'],
+  ['SBK CCTV Map','SBK_CCTV_Map_App/#f1','🗺️','แผนที่กล้อง CCTV']]},
  {id:'form',n:'แบบฟอร์มบันทึกข้อมูล',c:['#ff7a45','#e8366d'],a:[
   ['Form Test Personality','Form-Test-Personality/','📝','แบบทดสอบบุคลิกภาพ'],
   ['Incident / Accident','From-Incident-Accident/','🚨','แจ้งเหตุ / อุบัติเหตุ'],
@@ -372,7 +407,8 @@ if(!CFG||!Array.isArray(CFG.cats)||!Array.isArray(CFG.apps))CFG=defaultCfg();
  {flag:'sbkMigDailyLog',after:'SBK-Break-Form/',cat:'form',name:'SBK Daily Log',path:'SBK-Daily-Log/',ic:'📒',ds:'บันทึกประจำวัน'},
  {flag:'sbkMigSecPersonality',drop:['Daily-Personality-Report/','Monthly-Personality-Report/'],cat:'dash',name:'Security Personality Report',path:'Security-Personality-Report/',ic:'👮',ds:'รายงานบุคลิกภาพ รปภ.'},
  {flag:'sbkMigHeadCount',after:'SBK-Daily-Log/',cat:'form',name:'HeadCount Online',path:'HeadCount-Online/',ic:'🔢',ds:'Headcount ออนไลน์'},
- {flag:'sbkMigLprRepeat',after:'Customer-Car-Compare-Analytics/',cat:'traffic',name:'LPR Repeat Analytics',path:'LPR_Repeat_Analytics/',ic:'🔁',ds:'วิเคราะห์รถเข้าซ้ำ (LPR)'}
+ {flag:'sbkMigLprRepeat',after:'Customer-Car-Compare-Analytics/',cat:'traffic',name:'LPR Repeat Analytics',path:'LPR_Repeat_Analytics/',ic:'🔁',ds:'วิเคราะห์รถเข้าซ้ำ (LPR)'},
+ {flag:'sbkMigCctvMap',after:'-CCTV_OPS/',cat:'ops',name:'SBK CCTV Map',path:'SBK_CCTV_Map_App/#f1',ic:'🗺️',ds:'แผนที่กล้อง CCTV'}
 ].forEach(m=>{try{if(!localStorage.getItem(m.flag)){
   const u=B+m.path,dr=(m.drop||[]).map(p=>B+p);let ch=false,pos=-1;
   if(dr.length){
@@ -418,6 +454,10 @@ setInterval(tick,1000);tick();
 
 /* ===== แสดงรายการแอป ===== */
 function toast(m,err){const t=$('toast');t.textContent=m;t.className='show'+(err?' err':'');clearTimeout(toast.t);toast.t=setTimeout(()=>t.className='',2600)}
+/* ไอคอน SVG ชุดเดียวกันทั้งหน้า (เส้นหนา 2px ใช้สีตามตัวอักษร ไม่ขึ้นกับอีโมจิของแต่ละเครื่อง) */
+const STAR='<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2.8 14.8,8.6 21.2,9.5 16.6,14 17.7,20.4 12,17.4 6.3,20.4 7.4,14 2.8,9.5 9.2,8.6"/></svg>';
+const ICC='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 20 5-5 5 5M7 4l5 5 5-5"/></svg>';
+const ICX='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg>';
 /* ไฮไลต์คำที่ค้นหา (escape ก่อนเสมอ กัน HTML แทรก) */
 let QH='';
 const hl=s=>{s=String(s==null?'':s);if(!QH)return esc(s);const i=s.toLowerCase().indexOf(QH);return i<0?esc(s):esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+QH.length))+'</mark>'+esc(s.slice(i+QH.length))};
@@ -427,10 +467,10 @@ function tile(a,i,s){
   const on=state.favs.includes(a.url);
   return `<div class="tile" data-u="${esc(a.url)}" data-s="${esc(s)}" style="${sty(a,i)}">
    <button class="open" type="button"><span class="ti" aria-hidden="true">${esc(a.ic)}</span><span class="at"><span class="nm">${hl(a.name)}</span><span class="ds">${hl(a.ds)}</span></span></button>
-   <button class="fav ${on?'on':''}" type="button" data-f="${esc(a.url)}" aria-pressed="${on}" aria-label="${on?'ยกเลิกปักหมุด ':'ปักหมุด '}${esc(a.name)}">${on?'★':'☆'}</button></div>`;
+   <button class="fav ${on?'on':''}" type="button" data-f="${esc(a.url)}" aria-pressed="${on}" aria-label="${on?'ยกเลิกปักหมุด ':'ปักหมุด '}${esc(a.name)}">${STAR}</button></div>`;
 }
 const pill=(a,i)=>`<button class="pill" type="button" data-u="${esc(a.url)}" style="${sty(a,i)}"><span class="ti" aria-hidden="true">${esc(a.ic)}</span><span class="t">${esc(a.name)}</span></button>`;
-const CVS='<svg class="cv" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+const CVS='<span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>';
 const empty=(ic,t,d,btn)=>`<div class="empty"><div style="font-size:44px">${ic}</div><b>${t}</b>${d}${btn?`<br><button class="abp" type="button" data-clear>${btn}</button>`:''}</div>`;
 function render(){
   const q=state.q.trim().toLowerCase();QH=q;
@@ -438,6 +478,8 @@ function render(){
   const cn=id=>{const c=CATS.find(x=>x.id===id);return c?c.n:''};
   const m=a=>q?(a.name+' '+a.ds+' '+cn(a.cat)).toLowerCase().includes(q):(cat==='all'||cat==='fav'||a.cat===cat);
   const canCol=cat==='all'&&!q;
+  const cb=$('colAll');cb.hidden=!canCol;
+  if(canCol){const all=CATS.length>0&&CATS.every(c=>state.col.has(c.id));cb.innerHTML=(all?ICX:ICC)+'<span>'+(all?'ขยายทั้งหมด':'พับทั้งหมด')+'</span>'}
   let h='',n=0,i=0;
   const rec=(cat==='all'&&!q)?state.recent.map(u=>APPS.find(a=>a.url===u)).filter(Boolean):[];
   if(rec.length)h+=`<div class="sec"><span class="cb" style="background:linear-gradient(135deg,#64748b,#334155)">🕘</span><span class="sn">ใช้ล่าสุด</span><em>${rec.length}</em></div><div class="quick">${rec.map(a=>pill(a,i++)).join('')}</div>`;
@@ -463,6 +505,8 @@ function chips(){
   $('chips').innerHTML=h;$('snav').innerHTML=h;
   const ch=$('chips'),o=ch.querySelector('.on');if(o&&ch.clientWidth)ch.scrollLeft=o.offsetLeft-(ch.clientWidth-o.offsetWidth)/2; /* เลื่อนหมวดที่เลือกให้อยู่กลางแถบ */
 }
+$('colAll').onclick=()=>{const all=CATS.every(c=>state.col.has(c.id));if(all)state.col.clear();else CATS.forEach(c=>state.col.add(c.id));saveCol();render()};
+$('up').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 function pickCat(e){const b=e.target.closest('[data-c]');if(!b)return;state.cat=b.dataset.c;chips();render();scrollTo({top:0,behavior:'smooth'})}
 $('chips').onclick=pickCat;$('snav').onclick=pickCat;
 function sync(){const v=$('q').value;$('qx').hidden=!v;$('sbox').classList.toggle('has',!!v);render()}
@@ -479,7 +523,7 @@ $('list').onclick=e=>{
     saveFav();chips();render();
     /* เพิ่มส่วน "แอปโปรด" ด้านบนทำให้เนื้อหาเลื่อนลง: ชดเชยให้การ์ดที่กดอยู่ยังอยู่ตำแหน่งเดิมบนจอ และคืนโฟกัสให้ปุ่มดาว */
     const nb=[...$('list').querySelectorAll('.tile')].find(t=>t.dataset.u===u&&t.dataset.s===s);
-    if(nb){const d=nb.getBoundingClientRect().top-y;if(d)scrollBy({top:d,behavior:'instant'});const nf=nb.querySelector('.fav');if(nf)nf.focus({preventScroll:true})}
+    if(nb){const d=nb.getBoundingClientRect().top-y;if(d)scrollBy({top:d,behavior:'instant'});const nf=nb.querySelector('.fav');if(nf){nf.focus({preventScroll:true});if(k<0)nf.classList.add('pop')}}
     return}
   const t=e.target.closest('[data-t]');
   if(t){const id=t.dataset.t;state.col.has(id)?state.col.delete(id):state.col.add(id);saveCol();render();const nt=$('list').querySelector('[data-t="'+CSS.escape(id)+'"]');if(nt)nt.focus({preventScroll:true});return}
@@ -653,7 +697,8 @@ try{
 }catch(e){}
 
 /* ===== โหมดสว่าง/มืด (จำค่าที่เลือกไว้) ===== */
-function setTheme(m,save){document.documentElement.dataset.theme=m;$('theme').textContent=m==='light'?'🌙':'☀️';$('tc').content=m==='light'?'#f1f6ff':'#0b1033';
+const IC_SUN='<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',IC_MOON='<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+function setTheme(m,save){document.documentElement.dataset.theme=m;$('theme').innerHTML=m==='light'?IC_MOON:IC_SUN;$('tc').content=m==='light'?'#f1f6ff':'#0b1033';
   if(save){try{localStorage.setItem('sbkTheme',m)}catch(e){}toast(m==='light'?'เปลี่ยนเป็นโหมดสว่าง ☀️':'เปลี่ยนเป็นโหมดมืด 🌙')}
   window.fxReset&&fxReset()}
 $('theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='light'?'dark':'light',true);
@@ -748,7 +793,7 @@ $('fIdle').textContent=Math.round(IDLE_MS/60000);chips();render();
 /* แถบค้นหาติดขอบบน: ใช้ตัวตรวจจับ (sentinel) แทนการฟัง scroll เพื่อไม่ให้หน่วงเครื่อง */
 (function(){const bar=document.querySelector('.bar'),sen=document.createElement('div');
   sen.style.cssText='height:1px;margin-bottom:-1px;pointer-events:none';bar.parentNode.insertBefore(sen,bar);
-  if('IntersectionObserver'in window)new IntersectionObserver(r=>bar.classList.toggle('st',!r[0].isIntersecting&&r[0].boundingClientRect.top<0)).observe(sen);else bar.classList.add('st')})();
+  if('IntersectionObserver'in window)new IntersectionObserver(r=>{const st=!r[0].isIntersecting&&r[0].boundingClientRect.top<0;bar.classList.toggle('st',st);$('up').classList.toggle('show',st)}).observe(sen);else{bar.classList.add('st');$('up').classList.add('show')}})();
 startSplash(true);
 </script>
 </body>
