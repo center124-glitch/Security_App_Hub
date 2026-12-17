@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- SBK Hub v14 : จัดวาง/ออกแบบปุ่มหน้าแดชบอร์ดใหม่ (แคปซูลเครื่องมือ ไอคอน SVG ดาวปักหมุด พับ/ขยายทั้งหมด ปุ่มกลับขึ้นบน) | v13 : เพิ่มแอป SBK CCTV Map (หมวดระบบหลัก) | v12 : เพิ่มแอป LPR Repeat Analytics (หมวดลานจอด & Traffic) | v11 : เพิ่มแอป HeadCount Online (หมวดแบบฟอร์ม) | v10 : ออกแบบหน้าแดชบอร์ดใหม่ (แถบค้นหาติดจอ/เมนูหมวดด้านข้าง/การ์ดแถว/พับหมวด/ค้นหาไฮไลต์) | v9 : เปลี่ยน Daily/Monthly Personality Report เป็น Security Personality Report | v8 : เพิ่มแอป 'ระบบค่าปรับ รปภ. A-B-C' (v6), 'SBK Daily Log' (v7) | v8: Splash/พักหน้าจอ พื้นทึบไม่เห็นแอปด้านหลัง + อนิเมชันใหม่ -->
+<!-- SBK Hub v15 : เพิ่มแอป SBK Guard Probation (หมวดแบบฟอร์ม) | v14 : จัดวาง/ออกแบบปุ่มหน้าแดชบอร์ดใหม่ (แคปซูลเครื่องมือ ไอคอน SVG ดาวปักหมุด พับ/ขยายทั้งหมด ปุ่มกลับขึ้นบน) | v13 : เพิ่มแอป SBK CCTV Map (หมวดระบบหลัก) | v12 : เพิ่มแอป LPR Repeat Analytics (หมวดลานจอด & Traffic) | v11 : เพิ่มแอป HeadCount Online (หมวดแบบฟอร์ม) | v10 : ออกแบบหน้าแดชบอร์ดใหม่ (แถบค้นหาติดจอ/เมนูหมวดด้านข้าง/การ์ดแถว/พับหมวด/ค้นหาไฮไลต์) | v9 : เปลี่ยน Daily/Monthly Personality Report เป็น Security Personality Report | v8 : เพิ่มแอป 'ระบบค่าปรับ รปภ. A-B-C' (v6), 'SBK Daily Log' (v7) | v8: Splash/พักหน้าจอ พื้นทึบไม่เห็นแอปด้านหลัง + อนิเมชันใหม่ -->
 <html lang="th">
 <head>
 <meta charset="utf-8">
@@ -361,6 +361,7 @@ const DEF=[
   ['SBK CCTV Map','SBK_CCTV_Map_App/#f1','🗺️','แผนที่กล้อง CCTV']]},
  {id:'form',n:'แบบฟอร์มบันทึกข้อมูล',c:['#ff7a45','#e8366d'],a:[
   ['Form Test Personality','Form-Test-Personality/','📝','แบบทดสอบบุคลิกภาพ'],
+  ['SBK Guard Probation','SBK-Guard-Probation/','🛡️','ประเมินทดลองงาน รปภ.'],
   ['Incident / Accident','From-Incident-Accident/','🚨','แจ้งเหตุ / อุบัติเหตุ'],
   ['SBK Break Form','SBK-Break-Form/','☕','บันทึกการพัก'],
   ['SBK Daily Log','SBK-Daily-Log/','📒','บันทึกประจำวัน'],
@@ -408,7 +409,8 @@ if(!CFG||!Array.isArray(CFG.cats)||!Array.isArray(CFG.apps))CFG=defaultCfg();
  {flag:'sbkMigSecPersonality',drop:['Daily-Personality-Report/','Monthly-Personality-Report/'],cat:'dash',name:'Security Personality Report',path:'Security-Personality-Report/',ic:'👮',ds:'รายงานบุคลิกภาพ รปภ.'},
  {flag:'sbkMigHeadCount',after:'SBK-Daily-Log/',cat:'form',name:'HeadCount Online',path:'HeadCount-Online/',ic:'🔢',ds:'Headcount ออนไลน์'},
  {flag:'sbkMigLprRepeat',after:'Customer-Car-Compare-Analytics/',cat:'traffic',name:'LPR Repeat Analytics',path:'LPR_Repeat_Analytics/',ic:'🔁',ds:'วิเคราะห์รถเข้าซ้ำ (LPR)'},
- {flag:'sbkMigCctvMap',after:'-CCTV_OPS/',cat:'ops',name:'SBK CCTV Map',path:'SBK_CCTV_Map_App/#f1',ic:'🗺️',ds:'แผนที่กล้อง CCTV'}
+ {flag:'sbkMigCctvMap',after:'-CCTV_OPS/',cat:'ops',name:'SBK CCTV Map',path:'SBK_CCTV_Map_App/#f1',ic:'🗺️',ds:'แผนที่กล้อง CCTV'},
+ {flag:'sbkMigGuardProb',after:'Form-Test-Personality/',cat:'form',name:'SBK Guard Probation',path:'SBK-Guard-Probation/',ic:'🛡️',ds:'ประเมินทดลองงาน รปภ.'}
 ].forEach(m=>{try{if(!localStorage.getItem(m.flag)){
   const u=B+m.path,dr=(m.drop||[]).map(p=>B+p);let ch=false,pos=-1;
   if(dr.length){
